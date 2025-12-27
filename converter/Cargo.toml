@@ -1,0 +1,15 @@
+[package]
+name = "converter"
+description = "CLI tool for converting between financial transaction formats"
+version = "0.1.0"
+edition = "2021"
+authors = ["Polya"]
+license = "MIT"
+
+[[bin]]
+name = "converter"
+path = "src/main.rs"
+
+[dependencies]
+parser = { path = "../parser" }
+clap = { version = "4", features = ["derive"] }

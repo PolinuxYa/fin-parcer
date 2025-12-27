@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = [
+    "parser",
+    "converter",
+    "comparer",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Polya"]
+license = "MIT "
+readme = "README.md"
+
+repository = ""
+
+[workspace.dependencies]
+thiserror = "1"
+clap = { version = "4", features = ["derive"] }

@@ -1,0 +1,15 @@
+[package]
+name = "comparer"
+description = "CLI tool for comparing transaction files in different formats"
+version = "0.1.0"
+edition = "2021"
+authors = ["Polya"]
+license = "MIT"
+
+[[bin]]
+name = "comparer"
+path = "src/main.rs"
+
+[dependencies]
+parser = { path = "../parser" }
+clap = { version = "4", features = ["derive"] }

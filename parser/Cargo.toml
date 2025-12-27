@@ -1,0 +1,10 @@
+[package]
+name = "parser"
+description = "A library for parsing, serializing and deserializing financial transaction formats"
+version = "0.1.0"
+edition = "2021"
+authors = ["Polya"]
+license = "MIT"
+
+[dependencies]
+thiserror = "1.0"

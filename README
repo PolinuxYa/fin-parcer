@@ -1,0 +1,78 @@
+proekt/
+├── Cargo.toml              # Корень рабочего пространства
+├── parser/                 # Основная библиотека парсинга
+│   ├── Cargo.toml
+│   └── src/
+│       ├── lib.rs
+│       ├── bin_pars.rs     # Парсер/сериализатор бинарного формата
+│       ├── csv_pars.rs     # Парсер/сериализатор CSV формата
+│       ├── txt_pars.rs     # Парсер/сериализатор текстового формата
+│       ├── record.rs       # Структуры данных
+│       └── error.rs        # Обработка ошибок
+├── converter/              # Инструмент конвертации форматов
+│   ├── Cargo.toml
+│   └── src/main.rs
+├── comparer/               # Инструмент сравнения файлов
+│   ├── Cargo.toml
+│   └── src/main.rs
+└── README.md              # Этот файл
+
+Каждая транзакция содержит:
+
+tx_id - Уникальный идентификатор транзакции
+
+tx_type - Депозит, Перевод или Снятие
+
+from_user_id - ID пользователя-отправителя
+
+to_user_id - ID пользователя-получателя
+
+amount - Сумма в наименьшей единице валюты
+
+timestamp - Unix timestamp в миллисекундах
+
+status - Успех, Ошибка или В ожидании
+
+description -  описание транзакции + комментарий 
+
+1. Инструмент Converter
+# Показать справку
+cargo run --bin converter -- --help
+
+# Конвертировать CSV в Binary
+cargo run --bin converter -- \
+    --input transactions.csv \
+    --output transactions.bin \
+    --from csv \
+    --to binary
+
+# Конвертировать Binary в Text
+cargo run --bin converter -- \
+    --input transactions.bin \
+    --output transactions.txt \
+    --from binary \
+    --to text
+
+# Использовать stdin/stdout
+cargo run --bin converter -- \
+    --input - \
+    --output output.bin \
+    --from csv \
+    --to binary < input.csv
+
+
+2. Инструмент Comparer
+
+# Показать справку
+cargo run --bin comparer -- --help
+
+# Сравнить CSV и Binary файлы
+cargo run --bin comparer -- \
+    transactions.csv csv \
+    transactions.bin binary
+
+# Подробное сравнение с деталями
+cargo run --bin comparer -- \
+    file1.txt text \
+    file2.bin binary \
+    --verbose
